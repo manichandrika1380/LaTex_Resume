@@ -1,0 +1,290 @@
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+%	The MIT License (MIT)
+%
+%	Copyright (c) 2021 Jitin Nair
+%
+%	Permission is hereby granted, free of charge, to any person obtaining a copy
+%	of this software and associated documentation files (the "Software"), to deal
+%	in the Software without restriction, including without limitation the rights
+%	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+%	copies of the Software, and to permit persons to whom the Software is
+%	furnished to do so, subject to the following conditions:
+%	
+%	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+%	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+%	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+%	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+%	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+%	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+%	THE SOFTWARE.
+%	
+%
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+
+%----------------------------------------------------------------------------------------
+%	DOCUMENT DEFINITION
+%----------------------------------------------------------------------------------------
+
+% article class because we want to fully customize the page and not use a cv template
+\documentclass[a4paper,10pt]{article}
+
+%----------------------------------------------------------------------------------------
+%	FONT
+%----------------------------------------------------------------------------------------
+
+% % fontspec allows you to use TTF/OTF fonts directly
+% \usepackage{fontspec}
+% \defaultfontfeatures{Ligatures=TeX}
+
+% % modified for ShareLaTeX use
+% \setmainfont[
+% SmallCapsFont = Fontin-SmallCaps.otf,
+% BoldFont = Fontin-Bold.otf,
+% ItalicFont = Fontin-Italic.otf
+% ]
+% {Fontin.otf}
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES
+%----------------------------------------------------------------------------------------
+\usepackage{url}
+\usepackage{parskip}
+
+
+%other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[scale=0.9]{geometry}
+
+%tabularx environment
+\usepackage{tabularx}
+
+%for lists within experience section
+\usepackage{enumitem}
+
+% centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+
+%to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\usepackage{tabularx}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+
+%custom \section
+\usepackage{titlesec}				
+\usepackage{multicol}
+\usepackage{multirow}
+
+%CV Sections inspired by: 
+%http://stefano.italians.nl/archives/26
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{10pt}{10pt}
+
+%for publications
+\usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
+
+%Setup hyperref package, and colours for links
+\usepackage[unicode, draft=false]{hyperref}
+\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+\addbibresource{citations.bib}
+\setlength\bibitemsep{1em}
+
+%for social icons
+\usepackage{fontawesome5}
+
+%debug page outer frames
+%\usepackage{showframe}
+
+
+% job listing environments
+\newenvironment{jobshort}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    }
+    {
+    \ignorespacesafterend % Add this command
+    \vspace{-1em} % Add negative vertical space here
+    }
+
+\newenvironment{joblong}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    \begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
+    }
+    {
+    \end{itemize}
+    \end{minipage}    
+    }
+
+
+
+%----------------------------------------------------------------------------------------
+%	BEGIN DOCUMENT
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+% non-numbered pages
+\pagestyle{empty} 
+
+%----------------------------------------------------------------------------------------
+%	TITLE
+%----------------------------------------------------------------------------------------
+
+% \begin{tabularx}{\linewidth}{ @{}X X@{} }
+% \huge{Your Name}\vspace{2pt} & \hfill \emoji{incoming-envelope} email@email.com \\
+% \raisebox{-0.05\height}\faGithub\ username \ | \
+% \raisebox{-0.00\height}\faLinkedin\ username \ | \ \raisebox{-0.05\height}\faGlobe \ mysite.com  & \hfill \emoji{calling} number
+% \end{tabularx}
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{Mani Chandrika K}\\[5.5pt]
+\href{https://www.linkedin.com/in/mckotha/}{\raisebox{-0.05\height}\faLinkedin\ ManiChandrikaK} \ $|$ \ 
+% \href{https://mysite.com}{\raisebox{-0.05\height}\faGlobe \ mysite.com} \ $|$ \ 
+\href{mailto:manichandrika.java@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ manichandrika.java@gmail.com} \ $|$ \ 
+\href{https://github.com/manichandrika1380}{\raisebox{-0.05\height}\faGithub\ GitHub} \ $|$ \
+\href{tel:+1 470-851-4135}{\raisebox{-0.05\height}\faMobile \ +1 470-851-4135}\\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+% EXPERIENCE SECTIONS
+%----------------------------------------------------------------------------------------
+
+%Interests/ Keywords/ Summary
+\section{Professional Summary}
+Software Development Engineer with 4+ years of experience building and scaling large-scale distributed systems and cloud-native applications. Skilled in driving microservices architecture, securing distributed services, and automation migrations that improved scalability, reduced deployment time, and strengthened compliance. Proven ability to collaborate across teams, mentored onboarding engineers, and translate complex technical requirements into business outcomes that enhance customer trust and operational excellence.
+
+%Experience
+\section{Work Experience}
+
+\begin{jobshort}{SoftwareDevelopmentEngineer, Amazon}{\textbf{Jul 2024 - present, Seattle}}
+\end{jobshort}
+
+\begin{itemize}[nosep, label={\raisebox{0.25ex}{\tiny\textbullet}}, leftmargin=10pt, itemindent=1pt, labelsep=5pt]
+\item Designed and deployed scalable catalog management systems using AWS (DynamoDB, S3, ECS, CDK, IAM), enabling millions of Selling Partners to efficiently create and manage product listings.
+\item Successfully deprecated the LMS by migrating to JLC 3.0, onboarding services to Cloud Auth for Transcord REST API and Datapath Gateway to Responder, which improved service reliability and reduced maintenance overhead.
+\item Initiated security review for SAWReactECSInfrastructure, performing architecture profiling, threat modeling, and compliance assessment, eliminating critical vulnerabilities pre-production.
+\item Implemented Hydra tests, RDE workflows, and threshold monitoring across distributed services, proactively detecting defects and ensuring system resilience at scale.
+\item Performed performance tuning and API design improvements for large-scale catalog services, ensuring high availability and fault tolerance.
+\item Contributed to code reviews and CI/CD pipelines for distributed services, enhancing developer productivity and reducing release cycles.
+\end{itemize}
+
+%\vspace{1em} % Add 1em of vertical space
+
+\begin{jobshort}{Java Software Engineer, DriftTech}{\textbf{Feb 2024 - Jul 2024, Remote}} 
+\end{jobshort}
+
+\begin{itemize}[nosep, label={\raisebox{0.25ex}{\tiny\textbullet}}, leftmargin=10pt, itemindent=0pt, labelsep=5pt]
+\item  Developed scalable web application using microservices architecture, React, Node.js, ensuring robust security and performance through object-oriented designs and comprehensive testing.
+\item Built responsive front-end features using React, SASS, and Bootstrap, delivering mobile-first designs and cross-browser compatibility.
+\item Automated unit, integration, and end-to-end test execution using Jenkins, Selenium, JUnit, reducing manual efforts by 50\%, maintaining Kibana dashboards for real-time monitoring.
+\item Streamlined integration with QA by designing mock configurations and AWS Lambda Functions in Java, reducing QA cycle times by 30\% by enabling parallel testing and increasing test coverage by 25\%.
+\item  Collaborated with network engineering teams to enhance fault tolerance in the application, resulting in increased system uptime and reliability.
+\item  Built CI/CD pipelines using AWS CodePipeline and CodeBuild to automate metadata extraction and indexing into DynamoDB which reduced deployment time by 60\%, affirming a data-driven approach.
+\item Designed and implemented REST APIs and GraphQL APIs for internal/external integrations, improving developer adoption.
+\item Applied scripting for automation in QA and deployment workflows, optimizing release cycles.
+
+\end{itemize}
+
+%\vspace{1em} % Add 1em of vertical space
+
+\begin{jobshort}{Web developer, University of Cincinnati}{\textbf{Aug 2023 - Dec 2023, Cincinnati}}
+\end{jobshort}
+
+\begin{itemize}[nosep, label={\raisebox{0.25ex}{\tiny\textbullet}}, topsep=0pt, leftmargin=10pt, itemindent=0pt, labelsep=5pt]
+\item Optimized Kubernetes clusters using Prometheus and Grafana, improving response time and reducing latency by 30\% ensuring adaptive algorithmic functionalities were well integrated.
+\item Enhanced PostgreSQL query response time by 50\% through query optimization, including reducing nested queries, caching strategies, achieving 50\% performance with a focus on supply chain efficiency.
+\item Designed cryptographic data structures, improving query processing speed by 25\%, and implemented multi-threaded blockchain processing using Java's Fork/Join framework to reduce latency by 30\%.
+\item  Mentored 2 interns, enhancing their adherence to design patterns, coding standards, and source control management, leading to improved code quality and faster onboarding.
+\item Conducted data analysis and RDBMS performance optimization across PostgreSQL and Redis, supporting research-driven applications.
+\end{itemize}
+
+%\vspace{1em} % Add 1em of vertical space
+
+\begin{jobshort}{Software Engineer, TataConsultancyServices (TCS)}{\textbf{Jan 2020 - Jul 2022, Hyderabad-India}} 
+\end{jobshort}
+
+\begin{itemize}[nosep, label={\raisebox{0.25ex}{\tiny\textbullet}}, topsep=0pt, leftmargin=10pt, itemindent=0pt, labelsep=5pt]
+\item  Implemented a billing system using Java and Spring Boot, reducing errors by 40\%, and migrated backend systems to a microservices architecture with Docker and Kubernetes, enhancing scalability by 80\%.
+\item Containerized microservices with Docker and deployed workloads on Azure Kubernetes Service (AKS), ensuring scalability, fault tolerance, and secure workload management
+\item Created an express onboarding system, achieving a 10x reduction in support tickets, and deployed a multi-domain gateway using Nginx to enhance scalability and improve system reliability.
+\item Improved HPC infrastructure efficiency by 50\% using Java, C++, and Docker in a multi-cloud setup, and developed solutions to enhance fault tolerance, resulting in increased system reliability.
+\item Optimized a billing system's database layer using Java and Hibernate, implementing efficient indexing and query optimization to reduce response time by 25\%.
+\item Directed the agile development, aligned with the product vision and tailored to customer spending patterns, enhancing campaign ROI by 20\% within quarter one, demonstrating exceptional adaptability.
+\item Designed and implemented Cassandra-based distributed systems to efficiently handle high-volume transactional workloads, improving data processing speed and reliability.
+\end{itemize}
+
+
+%Projects
+\section{Projects}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Video Processing Application}  \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{Developed a full stack web app for video transcoding and viewing. The backend code runs on Firebase functions, and authentication 
+is handled through Google single sign-on. Configured Google Pub/Sub to seamlessly pull uploaded video files from cloud storage, activating Firebase functions for instant 
+processing; reduced manual and improved processing speed by 30mins/batch upload.}  \\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Frontend Web Application Development Using AWS}  \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{Built and deployed a serverless web application using AWS Lambda, API Gateway, and DynamoDB, implementing full CRUD operations and user authentication with AWS Cognito. Designed a responsive front-end using HTML/CSS and hosted it on Amazon S3, integrated with CloudFront for fast, global content delivery, improving website performance by 30\%. Collaborated with UX designers using Figma to ensure the front-end design adhered to user experience principles and visual consistency, resulting in a 20\% increase in user engagement.}  \\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Directional Stock Prediction}  \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{The model is trained on a news corpus consisting over 80000 articles related to Amazon and Apple news. The dataset also contains stock chart price of AMZN and AAPL stocks. We build a labelled dataset utilizing change in stock price at different intervals of time. The aim is to build directional stock prediction system which predict stock market price movement using online news. It is built using BERT and Bidirectional LSTM. Tech: Python, BERT, LSTM,Bi-directional LSTM, SVM, XGBoost, C, Matlab}  \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}l X@{}}	
+2022 - 2023 & Masters in Information Technology at \textbf{University of Cincinnati} \hfill \normalsize (GPA: 3.9/4.0) \\
+
+
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	PUBLICATIONS
+%----------------------------------------------------------------------------------------
+% \section{Publications}
+% \begin{refsection}[citations.bib]
+% \nocite{*}
+% \printbibliography[heading=none]
+% \end{refsection}
+
+%----------------------------------------------------------------------------------------
+%	SKILLS
+%----------------------------------------------------------------------------------------
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\textbf{Programming and Databases:}&  \normalsize{C, C++, Java, Python, PHP, SQL, MySQL, NoSQL, DynamoDB, MongoDB, Oracle, PostgreSQL, Redis, Cassandra, RDBMS, OOP}\\
+\textbf{Web Development:}& \normalsize{JavaScript (ES6+), TypeScript, HTML5, CSS3, XML, JSON, NPM, Yarn, Spring MVC, Bootstrap}\\
+\textbf{Frameworks:}& \normalsize{Scikit, TensorFlow, Keras, Django, Flask, NodeJS, React, Angular, Spring Boot}\\
+\textbf{Tools and Version Control:}& \normalsize{Git, GitHub, GitLab, VS Code, IntelliJ IDEA, Eclipse, Maven, Gradle}\\
+\textbf{Containerization and Orchestration:}&  \normalsize{Docker, Kubernetes, Jenkins}\\
+\textbf{Platforms:}&  \normalsize{Linux, Web, Windows, AWS}\\
+\textbf{Cloud Development (AWS Services):}& \normalsize{Serverless Architecture (AWS Lambda, API Gateway), Cloud Development best practices, EC2, ECS, Glue, Redshift, VPC, CloudWatch, S3, CDK, Lambda, RDS, CloudFormation, ECR, IAM, Secret Manager, KMS, DynamoDB, SageMaker}\\
+\textbf{APIs \& Services:}& \normalsize{REST APIs, GraphQL, API Development \& Design}\\
+\textbf{Software Engineering Practices:}& \normalsize{Software Development Lifecycle (SDLC), Code Reviews, Performance Tuning, Scripting, CI/CD}\\
+\textbf{Testing:}& \normalsize{Unit Testing, Integration Testing, System Testing, End-to-End Testing, Automated Testing, Performance Testing, Quality Control (QA)}\\
+\textbf{Testing Frameworks:}&  \normalsize{JUnit, Jest, Mockito}\\
+\textbf{Emerging Tech:}& \normalsize{Agentic Coding, LLMs, Generative AI (GenAI)}\\
+\textbf{Others:}& \normalsize{Agile, JIRA, Waterfall, Kanban}\\
+\end{tabularx}
+
+
+
+
+\vfill
+% \center{\footnotesize Last updated: \today}
+
+\end{document}
